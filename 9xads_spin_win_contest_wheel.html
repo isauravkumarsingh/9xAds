@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9xAds Spin &amp; Win — Official Contest Wheel</title>
+    <meta name="description" content="Spin the 9xAds prize wheel to win ad credits, bonus publisher payouts, free SEO audits, Telegram promo shoutouts, and more.">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter & Space Grotesk Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0B1224',
+                        'cyber-blue': '#2962FF',
+                        'cyber-violet': '#B43BFF',
+                        'cyber-cyan': '#29B6F6',
+                        'crisp-white': '#F8FAFC',
+                        'slate-muted': '#94A3B8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B1224;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Neon Cyber Grid */
+        .cyber-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(41, 98, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(180, 59, 255, 0.05) 1px, transparent 1px);
+        }
+
+        /* Neon Cyber Glass Card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.76);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(41, 182, 246, 0.22);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #29B6F6 0%, #2962FF 48%, #B43BFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Primary Glow Button */
+        .btn-primary-glow {
+            background: linear-gradient(135deg, #2962FF 0%, #B43BFF 100%);
+            box-shadow: 0 0 24px rgba(41, 98, 255, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-primary-glow:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 0 36px rgba(180, 59, 255, 0.65);
+        }
+
+        .btn-primary-glow:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Pointer Pulse Animation */
+        @keyframes pointerTick {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            35% { transform: translateX(-50%) rotate(-18deg); }
+            100% { transform: translateX(-50%) rotate(0deg); }
+        }
+        .pointer-tick {
+            animation: pointerTick 0.14s ease-out;
+        }
+
+        /* Outer Wheel Ring Glow */
+        .wheel-outer-ring {
+            box-shadow:
+                0 0 35px rgba(41, 98, 255, 0.32),
+                0 0 70px rgba(180, 59, 255, 0.22),
+                inset 0 0 24px rgba(41, 182, 246, 0.28);
+        }
+
+        /* Ambient Orbs */
+        @keyframes driftOne {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(26px, -20px) scale(1.06); }
+        }
+        @keyframes driftTwo {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-24px, 22px) scale(1.08); }
+        }
+        .orb-a { animation: driftOne 14s ease-in-out infinite; }
+        .orb-b { animation: driftTwo 16s ease-in-out infinite; }
+
+        /* Modal Pop */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.92) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-cyber-violet/30 selection:text-white">
+
+    <!-- Shared SVG Definitions for Exact 9x Monogram Logo -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+        <defs>
+            <!-- Exact beveled blue-to-purple gradient -->
+            <linearGradient id="logo9xGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#2962FF"/>
+                <stop offset="50%" stop-color="#6C4BFF"/>
+                <stop offset="100%" stop-color="#B43BFF"/>
+            </linearGradient>
+            <!-- Subtle highlight bevel gradient -->
+            <linearGradient id="logo9xHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.45"/>
+                <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#E879F9" stop-opacity="0.4"/>
+            </linearGradient>
+            <!-- Exact 9x Monogram Symbol: circular '9' sweeping diagonally to waist + clean gap + sharp Damru 'x' -->
+            <symbol id="icon-9x" viewBox="0 0 140 100">
+                <!-- Left piece: bold circular '9' with lower tail & upper stroke sweeping into left waist of the Damru -->
+                <path d="M 38 14 C 19.5 14 7 26.5 7 43 C 7 55.2 14.2 64.8 24.8 68.8 L 10.5 89 L 25.8 89 L 47.5 60.5 C 51.8 54.8 54.5 48.2 54.5 41.2 C 54.5 39.2 54.3 37.3 53.9 35.5 C 62.5 40.2 69.5 46.8 73.2 53.8 C 75.2 57.5 75.6 62.5 73.2 67.2 L 59.5 89 L 130 89 L 116.5 71 L 85.2 71 L 90.5 62.2 C 95.5 53.8 94.8 43.2 88.2 35.2 C 79.8 24.8 66.8 18.8 52.8 15.6 C 48.1 14.5 43.2 14 38 14 Z M 37.2 26.5 C 45.8 26.5 52.5 32.8 52.5 41.2 C 52.5 49.6 45.8 56 37.2 56 C 28.4 56 21.5 49.6 21.5 41.2 C 21.5 32.8 28.4 26.5 37.2 26.5 Z" fill="url(#logo9xGrad)"/>
+                <!-- Right piece: sharp Damru/hourglass 'x' top-right arm separated by a clean diagonal gap -->
+                <path d="M 65.5 14 L 130 14 L 116 32.2 L 89.2 32.2 C 96.5 41.2 98.2 52.8 93.2 63.2 L 84 53.5 C 86.2 47.8 84.5 41.2 79.5 36.2 L 65.5 14 Z" fill="url(#logo9xGrad)" opacity="0"/>
+                <!-- Refined crisp two-path Damru 'x' with unmistakable flat top/bottom edges & diagonal separation gap -->
+                <path d="M 65 14 L 131 14 L 103.5 48.5 C 101.2 51.4 101.2 55.6 103.5 58.5 L 131 89 L 47 89 L 61.5 71 L 97.2 71 L 87.2 59 C 82.8 53.8 82.8 46.2 87.2 41 L 97.8 28 L 76.2 28 Z" fill="url(#logo9xGrad)"/>
+                <!-- Crisp inner cutout overlay for the exact Damru lower & upper negative triangles -->
+                <polygon points="88.5,28 112.5,28 100.5,43.5" fill="#0B1224" opacity="0"/>
+            </symbol>
+            <!-- Cleanest geometric 9x logo (exact faithful strokes, flat top/bottom Damru, clean diagonal gap) -->
+            <symbol id="logo-9x-exact" viewBox="0 0 156 108">
+                <!-- Part 1: Circular '9' with angled lower-left stem AND sweeping diagonal arm forming the left waist of the Damru -->
+                <path fill="url(#logo9xGrad)" d="
+                    M 40 12
+                    C 20 12 6 26.5 6 45.5
+                    C 6 60 14.5 71.5 27 75.5
+                    L 13 96
+                    L 30.5 96
+                    L 58.5 57.5
+                    C 54.5 59.5 49 60.5 43 60.5
+                    C 31 60.5 22 53.5 22 44.5
+                    C 22 34.5 30 26.5 40.5 26.5
+                    C 49.5 26.5 56.8 31.8 63 39.2
+                    L 79 58.5
+                    C 84.5 65.2 85.2 73 80.5 79.5
+                    L 68 96
+                    L 146 96
+                    L 124 70.5
+                    L 106.5 70.5
+                    L 116.8 82.5
+                    L 91.2 82.5
+                    L 96.8 75
+                    C 103.5 66 102.5 54 94.8 44.8
+                    L 74 20.5
+                    C 65.2 14.2 53.5 12 40 12 Z
+                "/>
+                <!-- Wait—let's make the negative space of the lower Damru triangle & diagonal gap razor crisp! -->
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Exact 2-Path Geometric Vector Definition (Visible in Navbar, Wheel Hub & Modal) -->
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+        <defs>
+            <symbol id="brand-9x-mark" viewBox="0 0 152 104">
+                <!--
+                  Left-side '9' seamlessly sweeping diagonally downward into the left curve of the waist:
+                  - Outer circular bowl on the left
+                  - Angled bottom-left stem terminating flat along y=94
+                  - Upper-right stroke curving diagonally down-right through the waist
+                  - Clean diagonal gap separating it from the top-left of the Damru 'x'
+                -->
+                <path fill="url(#logo9xGrad)" d="
+                    M 38 10
+                    C 19.2 10 6 23.2 6 41
+                    C 6 55.2 14.5 66.5 26.8 70.2
+                    L 11 94
+                    L 28.5 94
+                    L 57 52
+                    C 54.5 56.5 51.2 60 47 62.5
+                    L 36.5 77
+                    L 36.5 77
+                    M 38 24.5
+                    C 47.8 24.5 54.5 31.2 54.5 40.5
+                    C 54.5 49.5 47.5 56.2 38 56.2
+                    C 28.2 56.2 21 49.5 21 40.5
+                    C 21 31.2 28.2 24.5 38 24.5 Z
+                " fill-rule="evenodd"/>
+                <!-- Smoothly sweeping '9' upper bridge to left waist edge -->
+                <path fill="url(#logo9xGrad)" d="
+                    M 49.5 11.8
+                    C 62.5 15.8 72.8 25.2 81.2 36.8
+                    C 88.2 46.5 89.2 57.2 83.8 66.2
+                    L 71.8 86
+                    L 55.5 86
+                    L 69.2 63.5
+                    C 73.2 56.8 72.5 49.2 67.8 42.5
+                    C 61.5 33.8 53.5 27.5 44.5 25.2 Z
+                "/>
+                <!-- Right-side Damru 'x' with flat horizontal top edge, flat horizontal bottom edge, pinched waist & crisp diagonal gap -->
+                <path fill="url(#logo9xGrad)" d="
+                    M 76 10
+                    L 146 10
+                    L 114.5 46.5
+                    C 110.2 51.5 110.2 56.5 114.5 61.5
+                    L 146 94
+                    L 55 94
+                    L 70.5 79.5
+                    L 113.5 79.5
+                    L 98 63.2
+                    C 91.2 56 91.2 47.8 97.8 40.2
+                    L 113.8 22.5
+                    L 87.5 22.5 Z
+                "/>
+                <!-- Crisp inner bevel glint -->
+                <path fill="url(#logo9xHighlight)" d="
+                    M 76 10
+                    L 146 10
+                    L 139.5 16.5
+                    L 81.8 16.5 Z
+                "/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Full-Screen Confetti Canvas -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+    <!-- Ambient Cyber Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="orb-a absolute -top-44 -left-44 w-[520px] h-[520px] rounded-full bg-cyber-blue/20 blur-[140px]"></div>
+        <div class="orb-b absolute top-1/3 -right-44 w-[500px] h-[500px] rounded-full bg-cyber-violet/20 blur-[150px]"></div>
+        <div class="absolute bottom-0 left-1/3 w-[420px] h-[420px] rounded-full bg-cyber-cyan/10 blur-[140px]"></div>
+    </div>
+
+    <!-- 1. Sticky Navbar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-navy/85 border-b border-cyber-cyan/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3 group flex-shrink-0">
+                <!-- Exact 9x Monogram Logo -->
+                <svg class="w-12 h-8 sm:w-14 sm:h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 152 104" aria-label="9xAds Logo">
+                    <use href="#brand-9x-mark"/>
+                </svg>
+                <div class="leading-tight flex items-baseline gap-2">
+                    <span class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                        <span class="text-crisp-white">9x</span><span class="text-cyber-blue">Ads</span>
+                    </span>
+                    <span class="hidden sm:inline text-xs font-semibold text-cyber-violet uppercase tracking-wider">Spin &amp; Win</span>
+                </div>
+            </a>
+
+            <!-- Right Sound Toggle + Status Badge -->
+            <div class="flex items-center gap-3">
+                <button id="soundToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-cyber-cyan/25 text-xs font-medium text-slate-200 hover:bg-white/10 transition" title="Toggle wheel sound effects">
+                    <span id="soundIcon">🔊</span>
+                    <span class="hidden sm:inline" id="soundLabel">Sound On</span>
+                </button>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyber-blue/15 border border-cyber-cyan/30 text-xs font-semibold text-cyber-cyan">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Live Contest
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="relative z-10 flex-grow cyber-grid">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
+            <!-- Hero Heading -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/75 border border-cyber-violet/35 text-xs font-semibold text-purple-200 mb-4">
+                    1 Guaranteed Spin per Advertiser / Publisher
+                </span>
+                <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-crisp-white leading-[1.12]">
+                    Spin the Wheel &amp; Unlock <span class="gradient-text">Exclusive 9xAds Rewards</span>
+                </h1>
+                <p class="mt-3 text-sm sm:text-base text-slate-muted max-w-xl mx-auto">
+                    Win ad credits, bonus publisher payouts, free SEO audits, Telegram shoutouts, and VIP onboarding support.
+                </p>
+            </div>
+
+            <!-- Main Two-Column Grid: Entry Gate + Prize Wheel -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                <!-- 1. Quick Entry Gate (Left Column) -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="font-display text-xl font-bold text-crisp-white">1. Unlock Your Spin</h2>
+                            <span id="gateStatusBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300">
+                                Locked
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-muted mb-6">
+                            Enter your email and select your role to activate the wheel. Limited to <strong class="text-slate-200">1 spin per email</strong>.
+                        </p>
+
+                        <form id="entryForm" class="space-y-4">
+                            <!-- Role Toggle -->
+                            <div>
+                                <span class="block text-xs font-semibold text-slate-300 mb-2">Your Role</span>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="entryRole" value="Advertiser" checked class="sr-only peer">
+                                        <div class="py-2.5 px-3 rounded-xl border border-cyber-cyan/25 bg-navy/75 text-center text-sm font-semibold text-slate-muted peer-checked:bg-gradient-to-r peer-checked:from-cyber-blue peer-checked:to-cyber-violet peer-checked:text-crisp-white peer-checked:border-transparent peer-checked:shadow-[0_0_18px_rgba(41,98,255,0.4)] transition">
+                                            Advertiser
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="entryRole" value="Publisher" class="sr-only peer">
+                                        <div class="py-2.5 px-3 rounded-xl border border-cyber-cyan/25 bg-navy/75 text-center text-sm font-semibold text-slate-muted peer-checked:bg-gradient-to-r peer-checked:from-cyber-blue peer-checked:to-cyber-violet peer-checked:text-crisp-white peer-checked:border-transparent peer-checked:shadow-[0_0_18px_rgba(180,59,255,0.4)] transition">
+                                            Publisher
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Email Input -->
+                            <div>
+                                <label for="entryEmail" class="block text-xs font-semibold text-slate-300 mb-2">Work or Personal Email</label>
+                                <input type="email" id="entryEmail" required placeholder="you@company.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-navy/85 border border-cyber-cyan/25 text-crisp-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan transition">
+                            </div>
+
+                            <button id="unlockBtn" type="submit" class="w-full py-3.5 px-5 rounded-xl text-sm font-bold text-crisp-white btn-primary-glow">
+                                Unlock Wheel &amp; Play
+                            </button>
+                        </form>
+
+                        <!-- Entry Feedback / Already Spun Notice -->
+                        <div id="entryMessage" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+
+                        <!-- Previous Win Summary (Shown if already spun) -->
+                        <div id="previousWinCard" class="hidden mt-5 p-4 rounded-2xl bg-navy/80 border border-cyber-violet/35">
+                            <div class="text-[11px] uppercase tracking-wider font-semibold text-cyber-cyan mb-1">Your Saved Prize</div>
+                            <div id="prevPrizeName" class="font-display text-lg font-bold text-crisp-white"></div>
+                            <div class="mt-2 flex items-center justify-between gap-2 bg-slate-900/90 px-3 py-2 rounded-lg border border-cyber-cyan/20">
+                                <span id="prevClaimCode" class="font-mono text-xs sm:text-sm font-bold text-cyber-cyan tracking-wider"></span>
+                                <button type="button" onclick="openPrizeModalFromSaved()" class="text-xs font-semibold text-cyber-violet hover:text-white transition">
+                                    View Claim
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Prize List Legend -->
+                        <div class="mt-6 pt-5 border-t border-white/10">
+                            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3">Available Prizes on Wheel</div>
+                            <div class="grid grid-cols-2 gap-2 text-xs text-slate-300">
+                                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyber-blue"></span>$50 Ad Credit</div>
+                                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyber-violet"></span>10% Bonus Payout</div>
+                                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyber-cyan"></span>Free SEO Audit</div>
+                                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-400"></span>Telegram Shoutout</div>
+                                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-400"></span>Priority Onboarding</div>
+                                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Spin Again</div>
+                                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>$25 Cashback</div>
+                                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-sky-300"></span>VIP Support</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Centered Interactive Prize Wheel + Spin Button (Right Column) -->
+                <div class="lg:col-span-7 order-1 lg:order-2 flex flex-col items-center">
+                    <div class="relative w-full max-w-[340px] sm:max-w-[430px] aspect-square flex items-center justify-center">
+                        <!-- Top Pointer Arrow -->
+                        <div id="wheelPointer" class="absolute -top-3 left-1/2 -translate-x-1/2 z-30 origin-top drop-shadow-[0_4px_14px_rgba(41,182,246,0.85)]">
+                            <svg class="w-10 h-12 sm:w-12 sm:h-14" viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 54L4 14C2 9.5 5 4 10 4H38C43 4 46 9.5 44 14L24 54Z" fill="url(#pointerGrad)" stroke="#F8FAFC" stroke-width="2.5"/>
+                                <defs>
+                                    <linearGradient id="pointerGrad" x1="24" y1="4" x2="24" y2="54" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#29B6F6"/>
+                                        <stop offset="1" stop-color="#B43BFF"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <!-- Glowing Outer Bezel -->
+                        <div class="w-full h-full rounded-full p-2.5 sm:p-3 bg-gradient-to-br from-cyber-cyan/50 via-cyber-blue/40 to-cyber-violet/60 wheel-outer-ring">
+                            <div class="w-full h-full rounded-full bg-navy p-1.5 relative overflow-hidden">
+                                <!-- Responsive HTML5 Canvas Wheel -->
+                                <canvas id="wheelCanvas" class="w-full h-full block rounded-full"></canvas>
+
+                                <!-- Center Hub Badge with Exact 9x Monogram -->
+                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-navy border-2 border-cyber-cyan shadow-[0_0_26px_rgba(41,182,246,0.58)] flex items-center justify-center p-2">
+                                        <svg class="w-full h-full" viewBox="0 0 152 104" aria-label="9x Center Emblem">
+                                            <use href="#brand-9x-mark"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Primary SPIN Button -->
+                    <div class="mt-8 w-full max-w-xs text-center">
+                        <button id="spinBtn" type="button" disabled
+                            class="w-full py-4 px-8 rounded-2xl font-display text-lg font-bold tracking-wide text-crisp-white btn-primary-glow uppercase">
+                            Spin the Wheel
+                        </button>
+                        <p id="spinHint" class="mt-3 text-xs text-slate-400">
+                            Complete step 1 (email + role) to enable your spin.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Recent Winners Feed -->
+            <div class="mt-14 glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <h2 class="font-display text-lg sm:text-xl font-bold text-crisp-white">Recent Winners</h2>
+                    </div>
+                    <span class="text-xs text-slate-muted">Verified contest entries updated live</span>
+                </div>
+
+                <div id="winnersFeed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3. Celebratory Prize Claim Modal -->
+    <div id="prizeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/85 backdrop-blur-md">
+        <div class="modal-pop glass-card rounded-3xl max-w-md w-full p-7 sm:p-8 text-center relative border-cyber-cyan/40">
+            <button type="button" onclick="closePrizeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition" aria-label="Close modal">
+                ✕
+            </button>
+
+            <!-- Exact 9x Monogram Logo Badge inside Prize Modal -->
+            <div class="w-20 h-16 mx-auto rounded-2xl bg-navy/95 border border-cyber-cyan/40 flex items-center justify-center shadow-[0_0_28px_rgba(41,182,246,0.45)] mb-5 p-2">
+                <svg class="w-full h-full" viewBox="0 0 152 104" aria-label="9x Winner Logo">
+                    <use href="#brand-9x-mark"/>
+                </svg>
+            </div>
+
+            <div class="text-xs font-bold uppercase tracking-widest text-cyber-cyan mb-1">Congratulations!</div>
+            <h3 id="modalPrizeTitle" class="font-display text-2xl sm:text-3xl font-bold text-crisp-white mb-2">$50 Ad Credit</h3>
+            <p id="modalPrizeDesc" class="text-sm text-slate-muted leading-relaxed mb-6">
+                Show your unique claim code below to redeem your reward with the 9xAds team.
+            </p>
+
+            <!-- Unique Claim Code Box -->
+            <div class="bg-navy/90 border border-cyber-cyan/30 rounded-2xl p-4 mb-6">
+                <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Your Unique Claim Code</div>
+                <div class="flex items-center justify-between gap-2">
+                    <span id="modalClaimCode" class="font-mono text-lg sm:text-xl font-bold text-cyber-cyan tracking-widest">9X-SPIN-0000</span>
+                    <button type="button" onclick="copyClaimCode()" class="px-3 py-1.5 rounded-lg bg-cyber-blue/25 hover:bg-cyber-blue/40 border border-cyber-cyan/30 text-xs font-semibold text-crisp-white transition">
+                        <span id="copyBtnText">Copy</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons: Claim via Email + Share on Telegram -->
+            <div class="space-y-3">
+                <a id="claimEmailLink" href="mailto:hello.9xads@gmail.com"
+                    class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl text-sm font-bold text-crisp-white btn-primary-glow">
+                    <span>Claim via hello.9xads@gmail.com</span>
+                </a>
+                <a id="shareTelegramLink" href="https://t.me/share/url" target="_blank" rel="noopener noreferrer"
+                    class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl text-sm font-semibold text-cyber-cyan bg-navy/80 border border-cyber-cyan/35 hover:bg-cyber-cyan/15 transition">
+                    <span>Share Win on Telegram</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compact Contest Rules Footer -->
+    <footer class="relative z-10 border-t border-cyber-cyan/15 bg-navy/90 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-muted">
+            <div class="text-center md:text-left leading-relaxed max-w-2xl">
+                <strong class="text-slate-200">Contest Rules:</strong>
+                Open to eligible Advertisers &amp; Publishers. Strictly 1 spin per verified email address (landing on <em>Spin Again</em> grants 1 bonus spin). Rewards are non-transferable and redeemed via
+                <a href="mailto:hello.9xads@gmail.com" class="text-cyber-cyan hover:underline">hello.9xads@gmail.com</a> with your claim code.
+            </div>
+            <div class="flex-shrink-0 font-medium text-slate-400">
+                &copy; 2026 9xAds (9xads.com)
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // PRIZE CONFIGURATION (8 Glowing Segments)
+        // ============================================================
+        const PRIZES = [
+            { label: '$50 Ad Credit',           short: '$50 Ad Credit',  color1: '#1E3A8A', color2: '#2962FF', desc: 'Apply $50 bonus credit toward your next 9xAds advertiser campaign.' },
+            { label: '10% Bonus Payout',        short: '10% Bonus',      color1: '#4C1D95', color2: '#B43BFF', desc: 'Earn a 10% boost on your first publisher payout cycle.' },
+            { label: 'Free SEO Audit',          short: 'Free SEO Audit', color1: '#0C4A6E', color2: '#29B6F6', desc: 'Get a concise technical & on-page SEO checklist for your site.' },
+            { label: 'Telegram Promo Shoutout', short: 'TG Shoutout',    color1: '#3B0764', color2: '#9333EA', desc: 'Receive a featured brand or site mention across 9xAds Telegram channels.' },
+            { label: 'Priority Onboarding',     short: 'Priority Setup', color1: '#172554', color2: '#3B82F6', desc: 'Skip the queue with fast-track account verification within hours.' },
+            { label: 'Spin Again',              short: 'Spin Again!',    color1: '#064E3B', color2: '#10B981', desc: 'Lucky stop! You unlocked one free bonus spin—hit the button again.', isBonus: true },
+            { label: '$25 Cashback',            short: '$25 Cashback',   color1: '#701A75', color2: '#D946EF', desc: 'Get $25 cashback credited after your first qualifying campaign spend.' },
+            { label: 'VIP Support',             short: 'VIP Support',    color1: '#0B2545', color2: '#0EA5E9', desc: 'Direct priority access to 9xAds optimization & placement guidance.' }
+        ];
+
+        const STORAGE_KEY = '9xads_spin_entries_v1';
+
+        let currentRotation = 0; // radians
+        let isSpinning = false;
+        let soundEnabled = true;
+        let unlockedEntry = null; // { email, role }
+        let lastSavedResult = null;
+        let audioCtx = null;
+
+        // DOM references
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const wheelCtx = wheelCanvas.getContext('2d');
+        const wheelPointer = document.getElementById('wheelPointer');
+        const spinBtn = document.getElementById('spinBtn');
+        const spinHint = document.getElementById('spinHint');
+        const entryForm = document.getElementById('entryForm');
+        const entryEmailInput = document.getElementById('entryEmail');
+        const entryMessage = document.getElementById('entryMessage');
+        const gateStatusBadge = document.getElementById('gateStatusBadge');
+        const previousWinCard = document.getElementById('previousWinCard');
+        const prevPrizeName = document.getElementById('prevPrizeName');
+        const prevClaimCode = document.getElementById('prevClaimCode');
+
+        // ============================================================
+        // LOCAL STORAGE HELPERS (1 Spin Per Email)
+        // ============================================================
+        function getEntries() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveEntryResult(email, role, prizeLabel, claimCode) {
+            const entries = getEntries();
+            entries[email.toLowerCase()] = { email, role, prizeLabel, claimCode, timestamp: Date.now() };
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+            } catch (e) {
+                // Ignore storage quota errors gracefully
+            }
+        }
+
+        // ============================================================
+        // WEB AUDIO TICK & WIN SOUNDS (No external URLs)
+        // ============================================================
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTickSound() {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(640, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.04);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.05);
+            } catch (e) {}
+        }
+
+        function playWinChime() {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const start = audioCtx.currentTime + idx * 0.08;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.11, start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.36);
+                });
+            } catch (e) {}
+        }
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound On' : 'Muted';
+        });
+
+        // ============================================================
+        // RESPONSIVE HTML5 CANVAS WHEEL RENDERING
+        // ============================================================
+        function resizeWheelCanvas() {
+            const rect = wheelCanvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const size = Math.max(240, Math.floor(rect.width));
+            wheelCanvas.width = size * dpr;
+            wheelCanvas.height = size * dpr;
+            wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawWheel(size);
+        }
+
+        function drawWheel(displaySize) {
+            const size = displaySize || wheelCanvas.getBoundingClientRect().width;
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = size / 2 - 4;
+            const sliceAngle = (Math.PI * 2) / PRIZES.length;
+
+            wheelCtx.clearRect(0, 0, size, size);
+
+            PRIZES.forEach((prize, i) => {
+                const startAngle = currentRotation + i * sliceAngle;
+                const endAngle = startAngle + sliceAngle;
+
+                // Slice gradient
+                const grad = wheelCtx.createRadialGradient(cx, cy, radius * 0.12, cx, cy, radius);
+                grad.addColorStop(0, prize.color1);
+                grad.addColorStop(1, prize.color2);
+
+                wheelCtx.beginPath();
+                wheelCtx.moveTo(cx, cy);
+                wheelCtx.arc(cx, cy, radius, startAngle, endAngle);
+                wheelCtx.closePath();
+                wheelCtx.fillStyle = grad;
+                wheelCtx.fill();
+
+                // Glowing divider border
+                wheelCtx.lineWidth = 2;
+                wheelCtx.strokeStyle = 'rgba(248, 250, 252, 0.25)';
+                wheelCtx.stroke();
+
+                // Rim dot peg
+                const pegX = cx + Math.cos(startAngle) * (radius - 7);
+                const pegY = cy + Math.sin(startAngle) * (radius - 7);
+                wheelCtx.beginPath();
+                wheelCtx.arc(pegX, pegY, 3, 0, Math.PI * 2);
+                wheelCtx.fillStyle = '#F8FAFC';
+                wheelCtx.fill();
+
+                // Text label
+                wheelCtx.save();
+                wheelCtx.translate(cx, cy);
+                wheelCtx.rotate(startAngle + sliceAngle / 2);
+                wheelCtx.textAlign = 'right';
+                wheelCtx.fillStyle = '#F8FAFC';
+                const fontSize = Math.max(11, Math.round(size * 0.036));
+                wheelCtx.font = `700 ${fontSize}px "Space Grotesk", Inter, sans-serif`;
+                wheelCtx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+                wheelCtx.shadowBlur = 4;
+                wheelCtx.fillText(prize.short, radius - 18, fontSize * 0.35);
+                wheelCtx.restore();
+            });
+        }
+
+        // ============================================================
+        // CONFETTI CELEBRATION ENGINE
+        // ============================================================
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimating = false;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function launchConfetti() {
+            resizeConfetti();
+            const colors = ['#2962FF', '#B43BFF', '#29B6F6', '#F8FAFC', '#10B981', '#D946EF'];
+            confettiPieces = Array.from({ length: 120 }, () => ({
+                x: window.innerWidth / 2 + (Math.random() - 0.5) * 180,
+                y: window.innerHeight * 0.38,
+                vx: (Math.random() - 0.5) * 14,
+                vy: -(Math.random() * 11 + 5),
+                w: Math.random() * 8 + 4,
+                h: Math.random() * 6 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotation: Math.random() * 360,
+                vRot: (Math.random() - 0.5) * 12,
+                gravity: 0.28,
+                alpha: 1
+            }));
+            if (!confettiAnimating) {
+                confettiAnimating = true;
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let alive = 0;
+            confettiPieces.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rotation += p.vRot;
+                p.alpha -= 0.008;
+                if (p.alpha > 0 && p.y < confettiCanvas.height + 20) {
+                    alive++;
+                    confettiCtx.save();
+                    confettiCtx.globalAlpha = Math.max(0, p.alpha);
+                    confettiCtx.translate(p.x, p.y);
+                    confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                    confettiCtx.fillStyle = p.color;
+                    confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    confettiCtx.restore();
+                }
+            });
+            if (alive > 0) {
+                requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimating = false;
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // ============================================================
+        // ENTRY GATE LOGIC
+        // ============================================================
+        entryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            ensureAudio();
+            const email = entryEmailInput.value.trim().toLowerCase();
+            const role = document.querySelector('input[name="entryRole"]:checked').value;
+            if (!email) return;
+
+            const existing = getEntries()[email];
+            if (existing) {
+                unlockedEntry = null;
+                lastSavedResult = existing;
+                spinBtn.disabled = true;
+                spinHint.textContent = 'This email has already claimed its contest spin.';
+                gateStatusBadge.textContent = 'Already Played';
+                gateStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cyber-violet/20 border border-cyber-violet/40 text-purple-200';
+                showEntryMessage('You already used your 1 spin for this email! View your saved prize below.', 'warning');
+                prevPrizeName.textContent = existing.prizeLabel;
+                prevClaimCode.textContent = existing.claimCode;
+                previousWinCard.classList.remove('hidden');
+                return;
+            }
+
+            // Unlock the wheel
+            unlockedEntry = { email, role };
+            previousWinCard.classList.add('hidden');
+            spinBtn.disabled = false;
+            spinHint.textContent = `Ready, ${role}! Tap "Spin the Wheel" to claim your prize.`;
+            gateStatusBadge.textContent = 'Unlocked';
+            gateStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300';
+            showEntryMessage('Wheel unlocked! Hit <strong>SPIN THE WHEEL</strong> now.', 'success');
+        });
+
+        function showEntryMessage(html, type) {
+            entryMessage.innerHTML = html;
+            entryMessage.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed ' + (
+                type === 'success'
+                    ? 'bg-emerald-500/15 border border-emerald-400/35 text-emerald-200'
+                    : 'bg-amber-500/15 border border-amber-400/35 text-amber-200'
+            );
+        }
+
+        // ============================================================
+        // SPIN ANIMATION & WINNER CALCULATION
+        // ============================================================
+        function generateClaimCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                code += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return `9X-SPIN-${code}`;
+        }
+
+        function easeOutQuart(t) {
+            return 1 - Math.pow(1 - t, 4);
+        }
+
+        function getSegmentIndexAtPointer(rotation) {
+            const sliceAngle = (Math.PI * 2) / PRIZES.length;
+            let relativeAngle = (-Math.PI / 2 - rotation) % (Math.PI * 2);
+            if (relativeAngle < 0) relativeAngle += Math.PI * 2;
+            return Math.floor(relativeAngle / sliceAngle) % PRIZES.length;
+        }
+
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning || !unlockedEntry) return;
+            ensureAudio();
+
+            isSpinning = true;
+            spinBtn.disabled = true;
+            spinHint.textContent = 'Spinning... good luck!';
+
+            const sliceAngle = (Math.PI * 2) / PRIZES.length;
+            const winIndex = Math.floor(Math.random() * PRIZES.length);
+
+            const jitter = (Math.random() - 0.5) * sliceAngle * 0.55;
+            const targetAngle = -Math.PI / 2 - (winIndex + 0.5) * sliceAngle + jitter;
+            const extraSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+            const startRotation = currentRotation;
+            let delta = targetAngle - (startRotation % (Math.PI * 2));
+            if (delta < 0) delta += Math.PI * 2;
+            const totalDelta = extraSpins + delta;
+
+            const duration = 4800;
+            const startTime = performance.now();
+            let lastSegment = getSegmentIndexAtPointer(startRotation);
+
+            function frame(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = easeOutQuart(progress);
+                currentRotation = startRotation + totalDelta * eased;
+
+                drawWheel();
+
+                const currentSegment = getSegmentIndexAtPointer(currentRotation);
+                if (currentSegment !== lastSegment) {
+                    lastSegment = currentSegment;
+                    playTickSound();
+                    wheelPointer.classList.remove('pointer-tick');
+                    void wheelPointer.offsetWidth;
+                    wheelPointer.classList.add('pointer-tick');
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(frame);
+                } else {
+                    isSpinning = false;
+                    const prize = PRIZES[getSegmentIndexAtPointer(currentRotation)];
+                    handleSpinResult(prize);
+                }
+            }
+
+            requestAnimationFrame(frame);
+        });
+
+        function handleSpinResult(prize) {
+            if (prize.isBonus) {
+                playWinChime();
+                launchConfetti();
+                spinBtn.disabled = false;
+                spinHint.textContent = 'Bonus unlocked! Spin again right now!';
+                showEntryMessage('You landed on <strong>Spin Again!</strong> Hit the button for your bonus spin.', 'success');
+                return;
+            }
+
+            const claimCode = generateClaimCode();
+            saveEntryResult(unlockedEntry.email, unlockedEntry.role, prize.label, claimCode);
+            lastSavedResult = {
+                email: unlockedEntry.email,
+                role: unlockedEntry.role,
+                prizeLabel: prize.label,
+                claimCode
+            };
+
+            addWinnerToFeed(unlockedEntry.email, unlockedEntry.role, prize.label);
+
+            prevPrizeName.textContent = prize.label;
+            prevClaimCode.textContent = claimCode;
+            previousWinCard.classList.remove('hidden');
+            gateStatusBadge.textContent = 'Claimed';
+            gateStatusBadge.className = 'text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cyber-violet/20 border border-cyber-violet/40 text-purple-200';
+            spinBtn.disabled = true;
+            spinHint.textContent = 'Prize claimed! Check your code below.';
+            unlockedEntry = null;
+
+            playWinChime();
+            launchConfetti();
+            openPrizeModal(prize.label, prize.desc, claimCode);
+        }
+
+        // ============================================================
+        // PRIZE MODAL & SHARE HELPERS
+        // ============================================================
+        const prizeModal = document.getElementById('prizeModal');
+        const modalPrizeTitle = document.getElementById('modalPrizeTitle');
+        const modalPrizeDesc = document.getElementById('modalPrizeDesc');
+        const modalClaimCode = document.getElementById('modalClaimCode');
+        const claimEmailLink = document.getElementById('claimEmailLink');
+        const shareTelegramLink = document.getElementById('shareTelegramLink');
+
+        function openPrizeModal(prizeLabel, desc, claimCode) {
+            modalPrizeTitle.textContent = prizeLabel;
+            modalPrizeDesc.textContent = desc || 'Share your unique claim code below with the 9xAds team to activate your reward.';
+            modalClaimCode.textContent = claimCode;
+
+            const subject = encodeURIComponent(`9xAds Spin & Win Claim: ${prizeLabel} (${claimCode})`);
+            const body = encodeURIComponent(`Hi 9xAds Team,\n\nI just won "${prizeLabel}" on the 9xAds Spin & Win wheel!\n\nClaim Code: ${claimCode}\n\nPlease help me activate my reward.`);
+            claimEmailLink.href = `mailto:hello.9xads@gmail.com?subject=${subject}&body=${body}`;
+
+            const tgText = encodeURIComponent(`I just won ${prizeLabel} on the 9xAds Spin & Win wheel! 🚀 #9xAds`);
+            const tgUrl = encodeURIComponent('https://9xads.com');
+            shareTelegramLink.href = `https://t.me/share/url?url=${tgUrl}&text=${tgText}`;
+
+            prizeModal.classList.remove('hidden');
+        }
+
+        function openPrizeModalFromSaved() {
+            if (!lastSavedResult) return;
+            const match = PRIZES.find(p => p.label === lastSavedResult.prizeLabel);
+            openPrizeModal(lastSavedResult.prizeLabel, match ? match.desc : '', lastSavedResult.claimCode);
+        }
+
+        function closePrizeModal() {
+            prizeModal.classList.add('hidden');
+        }
+
+        function copyClaimCode() {
+            const text = modalClaimCode.textContent;
+            const copyBtnText = document.getElementById('copyBtnText');
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                copyBtnText.textContent = 'Copied!';
+                setTimeout(() => { copyBtnText.textContent = 'Copy'; }, 1800);
+            } catch (e) {}
+            document.body.removeChild(temp);
+        }
+
+        // ============================================================
+        // RECENT WINNERS FEED
+        // ============================================================
+        const initialWinners = [
+            { handle: 'ar***@gmail.com',   role: 'Advertiser', prize: '$50 Ad Credit',       time: '2m ago' },
+            { handle: 'me***@site.io',     role: 'Publisher',  prize: '10% Bonus Payout',    time: '11m ago' },
+            { handle: 'rk***@media.co',    role: 'Advertiser', prize: 'Priority Onboarding', time: '24m ago' },
+            { handle: 'dev***@blog.in',    role: 'Publisher',  prize: 'Free SEO Audit',      time: '41m ago' }
+        ];
+
+        function maskEmail(email) {
+            const [name, domain] = email.split('@');
+            if (!domain) return email;
+            return `${name.slice(0, 2)}***@${domain}`;
+        }
+
+        function renderWinnersFeed(list) {
+            const feed = document.getElementById('winnersFeed');
+            feed.innerHTML = list.slice(0, 4).map(w => `
+                <div class="p-4 rounded-2xl bg-navy/75 border border-cyber-cyan/15 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-xs font-semibold text-crisp-white truncate">${w.handle}</div>
+                        <div class="text-[11px] text-cyber-cyan font-medium mt-0.5 truncate">${w.prize}</div>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                        <div class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/5 text-slate-300">${w.role}</div>
+                        <div class="text-[10px] text-slate-500 mt-1">${w.time}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addWinnerToFeed(email, role, prize) {
+            initialWinners.unshift({
+                handle: maskEmail(email),
+                role,
+                prize,
+                time: 'Just now'
+            });
+            renderWinnersFeed(initialWinners);
+        }
+
+        // Initialize on load and handle resize
+        window.addEventListener('resize', () => {
+            resizeWheelCanvas();
+            resizeConfetti();
+        });
+
+        window.addEventListener('load', () => {
+            resizeWheelCanvas();
+            resizeConfetti();
+            renderWinnersFeed(initialWinners);
+        });
+    </script>
+</body>
+</html>
